@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "streamlit-jp-date-input"
-version = "0.1.1"
+version = "0.1.4"
 description = "Japanese calendar date input component for Streamlit"
 readme = "README.md"
 license = "Apache-2.0"
@@ -30,3 +30,8 @@ include-package-data = true
 
 [tool.setuptools.package-data]
 streamlit_jp_date_input = ["frontend/build/**/*", "pyproject.toml"]
+
+[tool.streamlit.component]
+components = [
+  { name = "streamlit_jp_date_input", asset_dir = "frontend/build" },
+]

@@ -2,11 +2,15 @@ import datetime
 
 import streamlit as st
 
-_calendar_out = st.components.v2.component(
-    "streamlit-jp-date-input.streamlit_jp_date_input",
-    js="index-*.js",
-    html='<div class="react-root"></div>',
-)
+
+def _get_calendar_out():
+    if not hasattr(_get_calendar_out, "_component"):
+        _get_calendar_out._component = st.components.v2.component(
+            "streamlit-jp-date-input.streamlit_jp_date_input",
+            js="index-*.js",
+            html='<div class="react-root"></div>',
+        )
+    return _get_calendar_out._component
 
 
 def jp_date_input(
@@ -42,6 +46,7 @@ def jp_date_input(
     min_str = min_value.isoformat() if min_value is not None else None
     max_str = max_value.isoformat() if max_value is not None else None
 
+    _calendar_out = _get_calendar_out()
     result = _calendar_out(
         key=key,
         default={"date": value_str},
