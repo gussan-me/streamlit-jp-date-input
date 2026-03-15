@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streamlit-jp-date-input"
+version = "0.1.1"
+description = "Japanese calendar date input component for Streamlit"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Ayumu Yamaguchi", email = "0xu6c2133241@gmail.com" }]
+keywords = ["streamlit", "component", "date", "japanese", "calendar"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+dependencies = ["streamlit >= 1.51"]
+
+[project.urls]
+Homepage = "https://github.com/gussan-me/streamlit-jp-date-input"
+Repository = "https://github.com/gussan-me/streamlit-jp-date-input"
+
+[tool.setuptools.packages.find]
+include = ["streamlit_jp_date_input*"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+streamlit_jp_date_input = ["frontend/build/**/*", "pyproject.toml"]

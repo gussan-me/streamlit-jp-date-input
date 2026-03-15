@@ -1,0 +1,2 @@
+recursive-include streamlit_jp_date_input/frontend/build *
+include pyproject.toml
